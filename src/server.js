@@ -13,10 +13,12 @@ const app = express();
 
 app.use(helmet());
 const allowedOrigins = new Set(
-  (process.env.CLIENT_URL
-    ? process.env.CLIENT_URL.split(',').map((origin) => origin.trim())
-    : ['http://localhost:5173', 'http://127.0.0.1:5173']
-  ).concat(['http://localhost:5173', 'http://127.0.0.1:5173'])
+  [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'https://chaifrontend-zxpe.vercel.app',
+    ...(process.env.CLIENT_URL?.split(',').map((origin) => origin.trim()).filter(Boolean) || []),
+  ].map((origin) => new URL(origin).origin)
 );
 
 app.use(
