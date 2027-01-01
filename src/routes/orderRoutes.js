@@ -16,6 +16,8 @@ router.post(
     body('customer.phone').notEmpty().withMessage('Phone is required'),
     body('customer.address').notEmpty().withMessage('Address is required'),
     body('items').isArray({ min: 1 }).withMessage('Order must contain at least 1 item'),
+    body('items.*.productId').isMongoId().withMessage('Invalid product ID'),
+    body('items.*.quantity').isInt({ min: 1 }).withMessage('Item quantity must be a positive integer'),
     body('paymentMethod').isIn(['razorpay', 'cod']).withMessage('Invalid payment method'),
   ],
   validate,
